@@ -486,48 +486,50 @@
         </div>
     </footer>
 
-    <!-- JavaScript交互逻辑 -->
-    <script>
-        /* ===== 1. 通用弹窗绑定函数 ===== */
-        function bindModal(openEl, maskEl, closeEl, confirmEl) {
-            if (!openEl || !maskEl) return;
+    </footer>
 
-            const open = () => {
-                maskEl.style.display = 'flex';
-                maskEl.style.opacity = '1';
-                maskEl.style.visibility = 'visible';
-                maskEl.style.pointerEvents = 'auto';
-                requestAnimationFrame(() => maskEl.classList.add('active'));
-            };
+<!-- JavaScript交互逻辑 -->
+<script>
+/* ===== 1.通用弹窗绑定函数 ===== */
+function bindModal(openEl, maskEl, closeEl, confirmEl) {
+  if (!openEl || !maskEl) return;
 
-            const close = () => {
-                maskEl.classList.remove('active');
-                setTimeout(() => {
-                    maskEl.style.display = 'none';
-                    maskEl.style.opacity = '0';
-                }, 200);
-            };
+  const open = () => {
+    maskEl.style.display = 'flex';
+    maskEl.style.opacity = '1';
+    maskEl.style.visibility = 'visible';
+    maskEl.style.pointerEvents = 'auto';
+    requestAnimationFrame(() => maskEl.classList.add('active'));
+  };
 
-            openEl.addEventListener('click', open);
-            closeEl && closeEl.addEventListener('click', close);
-            confirmEl && confirmEl.addEventListener('click', close);
-            maskEl.addEventListener('click', e => {
-                if (e.target === maskEl) close();
-            });
-        }
+  const close = () => {
+    maskEl.classList.remove('active');
+    setTimeout(() => {
+      maskEl.style.display = 'none';
+      maskEl.style.opacity = '0';
+    }, 200);
+  };
 
-        /* 绑定非遗小贴士弹窗（导航栏 + Banner按钮） */
-        bindModal(
-            document.getElementById('openModal'),
-            document.getElementById('modalMask'),
-            document.getElementById('modalClose'),
-            document.getElementById('modalConfirm')
-        );
+  openEl.addEventListener('click', open);
+  closeEl && closeEl.addEventListener('click', close);
+  confirmEl && confirmEl.addEventListener('click', close);
+  maskEl.addEventListener('click', e => {
+    if (e.target === maskEl) close();
+  });
+}
 
-        bindModal(
-            document.getElementById('bannerPopBtn'),
-            document.getElementById('modalMask'),
-            document.getElementById('modalClose'),
-            document.getElementById('modalConfirm')
-        );
-        
+/* 绑定非遗小贴士弹窗（导航栏 + 横幅按钮） */
+bindModal(
+  document.getElementById('openModal'),
+  document.getElementById('modalMask'),
+  document.getElementById('modalClose'),
+  document.getElementById('modalConfirm')
+);
+
+bindModal(
+  document.getElementById('bannerPopBtn'),
+  document.getElementById('modalMask'),
+  document.getElementById('modalClose'),
+  document.getElementById('modalConfirm')
+);
+</script>
