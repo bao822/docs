@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>网站介绍 | 云缬蓝韵</title>
+    <link rel="stylesheet" href="main.css">
+    <style>
+        /* 浅蓝色主题 + 水彩插画背景，与历史溯源/制作工艺统一 */
+        body {
+            color: #163a66;
+            background-color: #77b0e6;
+            background-image: url("history-bg.jpg");
+            background-size: contain;
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-blend-mode: screen;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(
+                180deg,
+                rgba(131, 181, 227, 0.55) 0%,
+                rgba(232, 245, 255, 0.22) 50%,
+                rgba(198, 226, 255, 0.58) 100%
+            );
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .container {
+            padding-top: 32px;
+            padding-bottom: 90px;
+        }
+
+        .sec-title {
+            color: #0a356e !important;
+            border-left: 4px solid #2563eb;
+            padding-left: 14px;
+            margin-top: 24px;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.78) !important;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(37, 99, 235, 0.25);
+            box-shadow: 0 12px 32px rgba(15, 58, 120, 0.12);
+            padding: 28px 34px;
+            margin-bottom: 28px;
+        }
+
+        .glass-card p,
+        .glass-card li {
+            line-height: 2;
+            font-size: 15.5px;
+            color: #183b68;
+            text-align: justify;
+        }
+
+        .glass-card p {
+            margin-bottom: 16px;
+        }
+
+        .glass-card strong {
+            color: #1d5bbf;
+            font-weight: 700;
+        }
+
+        .tag-highlight {
+            display: inline-block;
+            background: rgba(37, 99, 235, 0.12);
+            color: #1d4ed8;
+            border-left: 3px solid #2563eb;
+            padding: 2px 10px;
+            margin-right: 8px;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+
+        /* 屏幕录制视频展示区 */
+        .intro-video-wrap {
+            margin-top: 18px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .intro-video {
+            display: block;
+            width: 100%;
+            max-width: 840px;
+            aspect-ratio: 16 / 9;
+            height: auto;
+            object-fit: contain;
+            border-radius: 14px;
+            border: 1px solid rgba(37, 99, 235, 0.35);
+            box-shadow: 0 16px 40px rgba(15, 58, 120, 0.25);
+            background: #04122e;
+            outline: none;
+        }
+
+        .poster-tip {
+            margin-top: 12px;
+            font-size: 14px;
+            color: #1d5bbf;
+            font-weight: 500;
+        }
+
+        .feature-list {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .feature-list li {
+            margin-bottom: 10px;
+        }
+
+        .navbar {
+            background: rgba(8, 36, 78, 0.94) !important;
+        }
+
+        .site-footer {
+            background: rgba(8, 36, 78, 0.94) !important;
+            color: #d6ebff !important;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 导航栏：网站介绍放到第4位，非遗小贴士放最后 -->
+    <nav class="navbar">
+        <div class="nav-wrap">
+            <div class="site-logo">云缬蓝韵 · 扎染非遗</div>
+            <ul class="nav-menu">
+                <li><a href="index.html">网站首页</a></li>
+                <li><a href="history.html">历史溯源</a></li>
+                <li><a href="craft.html">制作工艺</a></li>
+                <li><a href="intro.html" class="active">网站介绍</a></li>
+                <li id="openModal" style="cursor:pointer;">非遗小贴士</li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 主体内容 -->
+    <main class="container">
+
+        <!-- 第一部分：网站整体介绍 + 屏幕录制演示 -->
+        <section class="section-block">
+            <h2 class="sec-title">一、网站介绍 · 云缬蓝韵扎染非遗数字展馆</h2>
+            <div class="glass-card">
+                <p><span class="tag-highlight">建站初衷</span>“云缬蓝韵 · 扎染非遗文化网站”以国家级非物质文化遗产——白族扎染（古称“绞缬”）为主题，采用专业深蓝与浅蓝水墨融合的视觉风格，将千年蓝白印染技艺转化为可浏览、可交互的数字化文化展馆。</p>
+
+                <p><span class="tag-highlight">录屏演示</span>下方为本站完整操作录屏，真实记录了从首页轮播、作品赏析、工艺表格、文化留言，到历史溯源、制作工艺轮播图与非遗小贴士弹窗的完整页面跳转与交互流程。</p>
+
+                <div class="intro-video-wrap">
+                    <video
+                        controls
+                        playsinline
+                        preload="metadata"
+                        class="intro-video"
+                    >
+                        <source src="intro-video.mp4" type="video/mp4">
+                        <source src="屏幕录制.mp4" type="video/mp4">
+                        <source src="333.mp4" type="video/mp4">
+                        您的浏览器不支持 HTML5 video 视频播放，请更换 Chrome / Edge 浏览器。
+                    </video>
+                    <p class="poster-tip">点击播放键观看网站录屏演示（支持右下角全屏放大）</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第二部分：页面结构与内容讲解 -->
+        <section class="section-block">
+            <h2 class="sec-title">二、页面架构与栏目讲解</h2>
+            <div class="glass-card">
+                <ul class="feature-list">
+                    <li><strong>1. 网站首页（index.html）：</strong>顶部为动态轮播 Banner 与“了解扎染魅力”弹窗入口；中部包含非遗文化简介、“扎染作品赏析”四张作品卡片（支持点击弹出大图与文字说明）、七步制作工艺一览表；底部为“文化留言板块”表单，支持昵称、感悟输入与单选框选择。</li>
+                    <li><strong>2. 历史溯源（history.html）：</strong>以浅蓝水彩插画为背景，分为“千年绞缬朝代演变”与“四缬体系与非遗价值”两大科普板块，详细介绍秦汉起源、魏晋定型、隋唐鼎盛、宋元流变、白族传承与 2008 年列入国家级非遗名录的历程。</li>
+                    <li><strong>3. 制作工艺（craft.html）：</strong>梳理染料制作、布料选择、图案设计、扎花防染、清水脱浆、反复浸染、拆线清洗晾晒七大古法工序；配 2-1～2-6 六图 16:9 自动轮播（点击可弹大图灯箱切换放大），并嵌入工艺流程视频演示与工艺精髓科普。</li>
+                    <li><strong>4. 网站介绍（intro.html）：</strong>即本页，集中展示网站录屏演示、页面栏目导览与前端设计亮点，方便评审与访客快速了解整站内容。</li>
+                    <li><strong>5. 非遗小贴士弹窗：</strong>全站导航栏统一设置“非遗小贴士”入口，点击即可弹出深蓝毛玻璃模态框，科普绞缬定义、植物蓝靛原料、孤品属性与魏晋古墓文物等非遗常识。</li>
+                </ul>
+            </div>
+        </section>
+          <!-- 第三部分：设计风格与技术亮点 -->
+        <section class="section-block">
+            <h2 class="sec-title">三、视觉设计与前端技术亮点</h2>
+            <div class="glass-card">
+                <p><span class="tag-highlight">深蓝非遗配色</span>全站以“靛蓝、青花蓝、水墨浅蓝”为主色系，首页与弹窗采用深蓝毛玻璃（Glassmorphism）搭配柔和光晕，历史溯源与制作工艺页采用浅蓝水彩背景与白色半透明卡片，兼顾文化厚重感与阅读舒适度。</p>
+
+                <p><span class="tag-highlight">原生交互实现</span>采用 HTML5 语义化标签搭建页面结构，CSS3 实现 Flex 布局、16:9 响应式轮播与毛玻璃动效，原生 JavaScript 完成模态弹窗开关、遮罩层点击关闭、作品大图灯箱、2-1～2-6 自动轮播及表单防刷新锁定。</p>
+
+                <p><span class="tag-highlight">响应式与兼容</span>页面适配电脑与常见分辨率屏幕，视频与轮播图均按 16:9 自适应居中显示；图片路径兼容 `.jpg` 与 `.png`，确保本地预览与演示稳定流畅。</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 非遗小贴士弹窗 -->
+    <div class="modal-mask" id="modalMask">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>📜 扎染非遗小百科</h3>
+                <span class="modal-close" id="modalClose">✕</span>
+            </div>
+            <div class="modal-body">
+                <p>◆ 扎染古称“绞缬”，属于古代四缬之一（绞缬、蜡缬、夹缬、灰缬）</p>
+                <p>◆ 云南大理白族扎染列入国家级非物质文化遗产名录</p>
+                <p>◆ 染料原料来自板蓝根植物，纯天然植物蓝靛</p>
+                <p>◆ 花纹无法复制，每一件都是孤品</p>
+                <p>◆ 最早扎染文物出土于魏晋古墓，距今一千六百余年</p>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn-ok" id="modalConfirm">了解完毕</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p>© 2026 弘扬中华传统文化 | 云缬蓝韵·扎染非遗文化网站</p>
+            <p>制作人员：Web前端期末考核项目 &nbsp;&nbsp; 联系方式：student@culture-demo.cn</p>
+        </div>
+    </footer>
+
+    <!-- 弹窗交互 JS -->
+    <script>
+        const openModal = document.getElementById('openModal');
+        const mask = document.getElementById('modalMask');
+        const closeBtn = document.getElementById('modalClose');
+        const confirmBtn = document.getElementById('modalConfirm');
+
+        function showModal() {
+            mask.style.display = 'flex';
+            requestAnimationFrame(() => mask.classList.add('active'));
+        }
+
+        function hideModal() {
+            mask.classList.remove('active');
+            setTimeout(() => { mask.style.display = 'none'; }, 200);
+        }
+
+        openModal && openModal.addEventListener('click', showModal);
+        closeBtn && closeBtn.addEventListener('click', hideModal);
+        confirmBtn && confirmBtn.addEventListener('click', hideModal);
+        mask && mask.addEventListener('click', e => {
+            if (e.target === mask) hideModal();
+        });
+    </script>
+
+</body>
+</html>
