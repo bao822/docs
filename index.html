@@ -1,8 +1,533 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 <head>
-    <meta http-equiv="refresh" content="0; url=./cdu2.html">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>云缨蓝韵 | 扎染非遗文化</title>
+    <!-- 引入外部CSS样式表 -->
+    <link rel="stylesheet" href="main.css">
+    <style>
+        /* ===== 扎染工序表格：修复右侧溢出/裁切 ===== */
+        .zaran-table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            border-radius: 10px;
+            box-shadow: 0 8px 24px rgba(0, 10, 30, 0.3);
+        }
+
+        .zaran-table {
+            width: 100%;
+            min-width: 560px;
+            margin: 0;
+            table-layout: fixed;
+            border-collapse: collapse;
+            background: #3b87d2;
+            border-radius: 10px;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+
+       /* ===== 扎染工序表格：修复右侧溢出/裁切 ===== */
+        .zaran-table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            border-radius: 10px;
+            box-shadow: 0 8px 24px rgba(0, 10, 30, 0.3);
+        }
+
+        .zaran-table {
+            width: 100%;
+            min-width: 560px;
+            margin: 0;
+            table-layout: fixed;
+            border-collapse: collapse;
+            background: #7aa0c7;
+            border-radius: 10px;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+
+        .zaran-table th {
+            background: #205b99;
+            color: #d4d4d4;
+            padding: 12px 14px;
+            text-align: left;
+            font-size: 15px;
+            white-space: nowrap;
+        }
+
+        .zaran-table td {
+            padding: 12px 14px;
+            border: 1px solid #9dc8f0;
+            color: #163a66;
+            font-size: 14.5px;
+            line-height: 1.7;
+            word-break: break-word;
+            white-space: normal;
+            vertical-align: middle;
+        }
+
+        .zaran-table th:nth-child(1),
+        .zaran-table td:nth-child(1) {
+            width: 76px;
+            text-align: center;
+        }
+
+        .zaran-table th:nth-child(2),
+        .zaran-table td:nth-child(2) {
+            width: 160px;
+            white-space: nowrap;
+        }
+
+        .zaran-table th:nth-child(3),
+        .zaran-table td:nth-child(3) {
+            width: auto;
+        }
+
+        .zaran-table tr:nth-child(even) {
+            background: #f0f7ff;
+        }
+
+        /* ===== 图片作品卡片：可点击弹窗 ===== */
+        .card-item {
+            cursor: pointer;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .card-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 32px rgba(4, 18, 46, 0.42);
+        }
+
+        /* ===== 图片文字弹窗样式 ===== */
+        #imageModalMask {
+            display: none;
+            position: fixed;
+            inset: 0;
+            align-items: center;
+            justify-content: center;
+            background: rgba(4, 15, 38, 0.78);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            z-index: 10005;
+        }
+
+        .image-modal-box {
+            width: min(92vw, 760px) !important;
+            max-height: 92vh;
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(145deg, #0b2755 0%, #071a3c 100%);
+            border: 1px solid rgba(96, 165, 250, 0.35);
+            border-radius: 16px;
+            color: #e6f0ff;
+            overflow: hidden;
+        }
+
+        .image-modal-body {
+            padding: 18px 22px 8px;
+            text-align: center;
+            overflow: auto;
+        }
+
+        #imageModalImg {
+            max-width: 100%;
+            max-height: 56vh;
+            border-radius: 10px;
+            border: 1px solid rgba(96, 165, 250, 0.4);
+            box-shadow: 0 12px 30px rgba(0, 8, 24, 0.55);
+            cursor: zoom-in;
+            transition: transform 0.3s ease;
+        }
+
+        #imageModalImg.zoomed {
+            transform: scale(1.35);
+            cursor: zoom-out;
+        }
+
+        .image-modal-text {
+            padding: 12px 24px 6px;
+            text-align: left;
+            color: #dbeaff;
+        }
+
+        .image-modal-text h4 {
+            margin: 0 0 6px;
+            font-size: 18px;
+            color: #7db8ff;
+        }
+
+        .image-modal-text p {
+            margin: 0;
+            line-height: 1.8;
+            font-size: 14.5px;
+            color: #cfe2ff;
+        }
+
+        /* ===== 锁定文化留言板块，防止变形 ===== */
+        #messageSection .glass-card {
+            padding: 28px 34px !important;
+        }
+
+        #messageSection .message-form {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 18px !important;
+            width: 100% !important;
+        }
+
+        #messageSection .form-row {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 8px !important;
+            width: 100% !important;
+        }
+           #messageSection .form-row label {
+            display: block !important;
+            width: 100% !important;
+            color: #dbeaff !important;
+            font-size: 15px !important;
+            font-weight: 500 !important;
+            margin: 0 !important;
+        }
+
+        #messageSection input[type="text"],
+        #messageSection textarea {
+            display: block !important;
+            width: 100% !important;
+            box-sizing: border-box !important;
+            padding: 12px 14px !important;
+            border-radius: 8px !important;
+            border: 1px solid rgba(147, 197, 253, 0.35) !important;
+            background: rgba(255, 255, 255, 0.12) !important;
+            color: #ffffff !important;
+            font-size: 14px !important;
+            resize: vertical !important;
+        }
+
+        /* 单选框组横向对齐锁定 */
+        #messageSection .radio-row {
+            flex-direction: row !important;
+            align-items: center !important;
+        }
+
+        #messageSection .radio-group {
+            display: flex !important;
+            flex-direction: row !important;
+            align-items: center !important;
+            gap: 32px !important;
+            flex-wrap: nowrap !important;
+            margin: 0 !important;
+        }
+
+        #messageSection .radio-item {
+            display: inline-flex !important;
+            flex-direction: row !important;
+            align-items: center !important;
+            gap: 8px !important;
+            width: auto !important;
+            margin: 0 !important;
+            white-space: nowrap !important;
+            cursor: pointer !important;
+            font-weight: normal !important;
+        }
+
+        #messageSection input[type="radio"] {
+            width: 16px !important;
+            height: 16px !important;
+            min-width: 16px !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            display: inline-block !important;
+            flex: 0 0 auto !important;
+            accent-color: #3b82f6 !important;
+        }
+
+        #messageSection .form-submit {
+            display: inline-block !important;
+            width: auto !important;
+            min-width: 120px !important;
+            padding: 10px 26px !important;
+            align-self: flex-start !important;
+            margin-top: 4px !important;
+            border-radius: 8px !important;
+        }
+    </style>
 </head>
 <body>
-</body>
-</html>
+     <!-- 导航栏 start: 5项导航，网站介绍第4位，非遗小贴士最后 -->
+    <nav class="navbar">
+        <div class="nav-wrap">
+            <div class="site-logo">云缨蓝韵 · 扎染非遗</div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="active">网站首页</a></li>
+                <li><a href="history.html">历史溯源</a></li>
+                <li><a href="craft.html">制作工艺</a></li>
+                <li><a href="intro.html">网站介绍</a></li>
+                <li id="openModal" style="cursor:pointer; user-select:none;">非遗小贴士</li>
+            </ul>
+        </div>
+    </nav>
+    <!-- 导航栏 end -->
+
+    <!-- Banner头部区域 -->
+    <header class="hero-banner">
+        <!-- 1. 轮播图层（放在最前面） -->
+        <div class="carousel-bg">
+            <div class="slide slide-1"></div>
+            <div class="slide slide-2"></div>
+            <div class="slide slide-3"></div>
+        </div>
+
+        <!-- 2. 原有的文字层（保持在中间） -->
+        <div class="banner-inner">
+            <h1>云缨蓝韵</h1>
+            <p>传承千年绞缬技艺，感受东方蓝白之美</p>
+            <button class="banner-btn" id="bannerPopBtn">点击了解扎染魅力</button>
+        </div>
+
+        <!-- 3. 原有的遮罩层（放在最后） -->
+        <div class="banner-overlay"></div>
+    </header>
+
+    <!-- 主内容区域 -->
+    <main class="container">
+
+        <!-- 简介板块 -->
+        <section class="section-block">
+            <h2 class="sec-title">非遗扎染 · 文化简介</h2>
+            <div class="glass-card">
+                <p>扎染古称<span>绞缬</span>，是国家级非物质文化遗产。以织物打结、捆扎、缝绞，再浸入蓝靛染料，依靠防染形成变幻无穷纹样。每一件扎染作品独一无二，不存在完全复刻的图案，是手工与自然碰撞诞生的艺术。蓝，取自天然板蓝根，延续千年东方色彩。</p>
+            </div>
+        </section>
+<!-- 卡片布局：作品展示（点击可打开图片+文字弹窗） -->
+        <section class="section-block">
+            <h2 class="sec-title">扎染作品赏析</h2>
+            <div class="card-grid">
+                <div class="card-item">
+                    <div class="card-img-box">
+                        <img src="qimo1.jpg" alt="冰纹方巾">
+                    </div>
+                    <div class="card-text">
+                        <h3>冰纹方巾</h3>
+                        <p>经典捆扎工艺，自然冰裂纹理</p>
+                    </div>
+                </div>
+
+                <div class="card-item">
+                    <div class="card-img-box">
+                        <img src="qimo2.jpg" alt="螺旋纹样围巾">
+                    </div>
+                    <div class="card-text">
+                        <h3>螺旋纹样围巾</h3>
+                        <p>旋转绞缬，流动的蓝白渐变</p>
+                    </div>
+                </div>
+
+                <div class="card-item">
+                    <div class="card-img-box">
+                        <img src="qimo3.jpg" alt="民族服饰面料">
+                    </div>
+                    <div class="card-text">
+                        <h3>民族服饰面料</h3>
+                        <p>白族传统扎染服饰面料</p>
+                    </div>
+                </div>
+
+                <div class="card-item">
+                    <div class="card-img-box">
+                        <img src="qimo4.jpg" alt="家居布艺">
+                    </div>
+                    <div class="card-text">
+                        <h3>家居布艺</h3>
+                        <p>现代创新扎染家居文创</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 工序表格：放在图片展示下面、文化留言板上面 -->
+        <section class="section-block" id="craftTableSection">
+            <h2 class="sec-title">扎染制作工艺一览</h2>
+            <div class="glass-card">
+                <div class="zaran-table-wrap">
+                    <table class="zaran-table">
+                        <thead>
+                            <tr>
+                                <th>序号</th>
+                                <th>工序名称</th>
+                                <th>工序说明</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>染料制作</td>
+                                <td>染料主要来源于以蓼蓝、板蓝根为主的蓝草植物，浸泡发酵加石灰打靛提取靛蓝泥。</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>布料选择</td>
+                                <td>选用纯棉、麻布、真丝等天然纤维织物，吸水性透气性佳。</td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>图案设计</td>
+                                <td>扎花前构思纹样布局，绘制线稿或者按传统纹样做对称设计。</td>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <td>扎花防染</td>
+                                <td>核心工序，用纱线、麻绳、夹子捆、缝、缀，松紧决定花纹效果。</td>
+                            </tr>
+                            <tr>
+                                <td>5</td>
+                                <td>清水脱浆</td>
+                                <td>布料清水浸润、拧干，去除浮浆，方便染液渗透。</td>
+                            </tr>
+                            <tr>
+                                <td>6</td>
+                                <td>反复浸染</td>
+                                <td>天然染缸手工浸染、氧化，时间次数决定蓝色深浅，由青转蓝。</td>
+                            </tr>
+                            <tr>
+                                <td>7</td>
+                                <td>拆线清洗晾晒</td>
+                                <td>拆除捆扎工具，漂洗干净，晾晒熨烫得到成品。</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+ <!-- 表单控件（文化留言板块） -->
+        <section class="section-block" id="messageSection">
+            <h2 class="sec-title">文化留言板块</h2>
+            <div class="glass-card">
+                <form class="message-form" id="messageForm" onsubmit="return false;">
+                    <div class="form-row">
+                        <label for="username">您的昵称</label>
+                        <input type="text" id="username" placeholder="请输入昵称">
+                    </div>
+
+                    <div class="form-row">
+                        <label for="userMsg">写下对扎染文化的想法</label>
+                        <textarea id="userMsg" rows="5" placeholder="分享你对传统扎染的想法..."></textarea>
+                    </div>
+
+                    <!-- 单选框组横向对齐 -->
+                    <div class="form-row radio-row">
+                        <div class="radio-group">
+                            <label class="radio-item" for="like1">
+                                <input type="radio" name="like" id="like1">
+                                <span>喜欢扎染文化</span>
+                            </label>
+                            <label class="radio-item" for="like2">
+                                <input type="radio" name="like" id="like2">
+                                <span>想要深入学习</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="form-submit">提交留言</button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ========= 高级弹窗模态框【核心】 ========= -->
+
+    <!-- 1. 非遗小贴士弹窗 -->
+    <div class="modal-mask" id="modalMask">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>📜 扎染非遗小百科</h3>
+                <span class="modal-close" id="modalClose">✕</span>
+            </div>
+            <div class="modal-body">
+                <p>◆ 扎染古称“绞缬”，属于古代四缬之一（绞缬、蜡缬、夹缬、灰缬）</p>
+                <p>◆ 云南大理白族扎染列入国家级非物质文化遗产名录</p>
+                <p>◆ 染料原料来自板蓝根植物，纯天然植物蓝靛</p>
+                <p>◆ 花纹无法复制，每一件都是孤品</p>
+                <p>◆ 最早扎染文物出土于魏晋古墓，距今一千六百余年</p>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn-ok" id="modalConfirm">了解完毕</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. 作品图片文字弹窗（点击卡片打开） -->
+    <div class="modal-mask" id="imageModalMask">
+        <div class="modal-box image-modal-box">
+            <div class="modal-header">
+                <h3 id="imageModalTitle">扎染作品赏析</h3>
+                <span class="modal-close" id="imageModalClose">✕</span>
+            </div>
+            <div class="image-modal-body">
+                <img id="imageModalImg" src="qimo1.jpg" alt="扎染作品大图">
+            </div>
+            <div class="image-modal-text">
+                <h4 id="imageModalSubTitle">冰纹方巾</h4>
+                <p id="imageModalDesc">经典捆扎工艺，自然冰裂纹理</p>
+            </div>
+            <div class="modal-footer">
+                <span style="color:#9ec5fe;font-size:13px;margin-right:14px;">点击图片可放大查看</span>
+                <button class="modal-btn-ok" id="imageModalConfirm">关闭</button>
+            </div>
+        </div>
+    </div>
+ <!-- 页脚：版权、制作人、联系方式 -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p>© 2026 弘扬中华传统文化 | 云缨蓝韵·扎染非遗文化网站</p>
+            <p>制作人员：Web前端期末考核项目 &nbsp;&nbsp; 联系方式：student@culture-demo.cn</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript交互逻辑 -->
+    <script>
+        /* ===== 1. 通用弹窗绑定函数 ===== */
+        function bindModal(openEl, maskEl, closeEl, confirmEl) {
+            if (!openEl || !maskEl) return;
+
+            const open = () => {
+                maskEl.style.display = 'flex';
+                maskEl.style.opacity = '1';
+                maskEl.style.visibility = 'visible';
+                maskEl.style.pointerEvents = 'auto';
+                requestAnimationFrame(() => maskEl.classList.add('active'));
+            };
+
+            const close = () => {
+                maskEl.classList.remove('active');
+                setTimeout(() => {
+                    maskEl.style.display = 'none';
+                    maskEl.style.opacity = '0';
+                }, 200);
+            };
+
+            openEl.addEventListener('click', open);
+            closeEl && closeEl.addEventListener('click', close);
+            confirmEl && confirmEl.addEventListener('click', close);
+            maskEl.addEventListener('click', e => {
+                if (e.target === maskEl) close();
+            });
+        }
+
+        /* 绑定非遗小贴士弹窗（导航栏 + Banner按钮） */
+        bindModal(
+            document.getElementById('openModal'),
+            document.getElementById('modalMask'),
+            document.getElementById('modalClose'),
+            document.getElementById('modalConfirm')
+        );
+
+        bindModal(
+            document.getElementById('bannerPopBtn'),
+            document.getElementById('modalMask'),
+            document.getElementById('modalClose'),
+            document.getElementById('modalConfirm')
+        );
+        
