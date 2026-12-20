@@ -21,26 +21,6 @@
             margin: 0;
             table-layout: fixed;
             border-collapse: collapse;
-            background: #3b87d2;
-            border-radius: 10px;
-            overflow: hidden;
-            box-sizing: border-box;
-        }
-
-       /* ===== 扎染工序表格：修复右侧溢出/裁切 ===== */
-        .zaran-table-wrap {
-            width: 100%;
-            overflow-x: auto;
-            border-radius: 10px;
-            box-shadow: 0 8px 24px rgba(0, 10, 30, 0.3);
-        }
-
-        .zaran-table {
-            width: 100%;
-            min-width: 560px;
-            margin: 0;
-            table-layout: fixed;
-            border-collapse: collapse;
             background: #7aa0c7;
             border-radius: 10px;
             overflow: hidden;
@@ -182,9 +162,10 @@
             gap: 8px !important;
             width: 100% !important;
         }
-           #messageSection .form-row label {
+
+        #messageSection .form-row label {
             display: block !important;
-            width: 100% !important;
+  width: 100% !important;
             color: #dbeaff !important;
             font-size: 15px !important;
             font-weight: 500 !important;
@@ -255,7 +236,7 @@
     </style>
 </head>
 <body>
-     <!-- 导航栏 start: 5项导航，网站介绍第4位，非遗小贴士最后 -->
+   <!-- 导航栏 start: 无序列表实现导航 -->
     <nav class="navbar">
         <div class="nav-wrap">
             <div class="site-logo">云缨蓝韵 · 扎染非遗</div>
@@ -400,7 +381,8 @@
                 </div>
             </div>
         </section>
- <!-- 表单控件（文化留言板块） -->
+
+        <!-- 表单控件（文化留言板块） -->
         <section class="section-block" id="messageSection">
             <h2 class="sec-title">文化留言板块</h2>
             <div class="glass-card">
@@ -412,7 +394,7 @@
 
                     <div class="form-row">
                         <label for="userMsg">写下对扎染文化的想法</label>
-                        <textarea id="userMsg" rows="5" placeholder="分享你对传统扎染的想法..."></textarea>
+                <textarea id="userMsg" rows="5" placeholder="分享你对传统扎染的想法..."></textarea>
                     </div>
 
                     <!-- 单选框组横向对齐 -->
@@ -466,7 +448,7 @@
                 <span class="modal-close" id="imageModalClose">✕</span>
             </div>
             <div class="image-modal-body">
-                <img id="imageModalImg" src="qimo1.jpg" alt="扎染作品大图">
+                <img id="imageModalImg" src="1.jpg" alt="扎染作品大图">
             </div>
             <div class="image-modal-text">
                 <h4 id="imageModalSubTitle">冰纹方巾</h4>
@@ -478,7 +460,8 @@
             </div>
         </div>
     </div>
- <!-- 页脚：版权、制作人、联系方式 -->
+
+    <!-- 页脚：版权、制作人、联系方式 -->
     <footer class="site-footer">
         <div class="footer-inner">
             <p>© 2026 弘扬中华传统文化 | 云缨蓝韵·扎染非遗文化网站</p>
@@ -486,50 +469,116 @@
         </div>
     </footer>
 
-    </footer>
+    <!-- JavaScript交互逻辑 -->
+    <script>
+        /* ===== 1. 通用弹窗绑定函数 ===== */
+        function bindModal(openEl, maskEl, closeEl, confirmEl) {
+            if (!openEl || !maskEl) return;
 
-<!-- JavaScript交互逻辑 -->
-<script>
-/* ===== 1.通用弹窗绑定函数 ===== */
-function bindModal(openEl, maskEl, closeEl, confirmEl) {
-  if (!openEl || !maskEl) return;
+            const open = () => {
+                maskEl.style.display = 'flex';
+                maskEl.style.opacity = '1';
+                maskEl.style.visibility = 'visible';
+                maskEl.style.pointerEvents = 'auto';
+                requestAnimationFrame(() => maskEl.classList.add('active'));
+            };
 
-  const open = () => {
-    maskEl.style.display = 'flex';
-    maskEl.style.opacity = '1';
-    maskEl.style.visibility = 'visible';
-    maskEl.style.pointerEvents = 'auto';
-    requestAnimationFrame(() => maskEl.classList.add('active'));
-  };
+            const close = () => {
+                maskEl.classList.remove('active');
+                setTimeout(() => {
+                    maskEl.style.display = 'none';
+                    maskEl.style.opacity = '0';
+                }, 200);
+            };
+              openEl.addEventListener('click', open);
+            closeEl && closeEl.addEventListener('click', close);
+            confirmEl && confirmEl.addEventListener('click', close);
+            maskEl.addEventListener('click', e => {
+                if (e.target === maskEl) close();
+            });
+        }
 
-  const close = () => {
-    maskEl.classList.remove('active');
-    setTimeout(() => {
-      maskEl.style.display = 'none';
-      maskEl.style.opacity = '0';
-    }, 200);
-  };
+        /* 绑定非遗小贴士弹窗（导航栏 + Banner按钮） */
+        bindModal(
+            document.getElementById('openModal'),
+            document.getElementById('modalMask'),
+            document.getElementById('modalClose'),
+            document.getElementById('modalConfirm')
+        );
 
-  openEl.addEventListener('click', open);
-  closeEl && closeEl.addEventListener('click', close);
-  confirmEl && confirmEl.addEventListener('click', close);
-  maskEl.addEventListener('click', e => {
-    if (e.target === maskEl) close();
-  });
-}
+        bindModal(
+            document.getElementById('bannerPopBtn'),
+            document.getElementById('modalMask'),
+            document.getElementById('modalClose'),
+            document.getElementById('modalConfirm')
+        );
 
-/* 绑定非遗小贴士弹窗（导航栏 + 横幅按钮） */
-bindModal(
-  document.getElementById('openModal'),
-  document.getElementById('modalMask'),
-  document.getElementById('modalClose'),
-  document.getElementById('modalConfirm')
-);
+        /* ===== 2. 作品卡片点击打开图片+文字弹窗（强制显示，防止被CSS隐藏） ===== */
+        const imageMask = document.getElementById('imageModalMask');
+        const imageModalImg = document.getElementById('imageModalImg');
+        const imageModalTitle = document.getElementById('imageModalTitle');
+        const imageModalSubTitle = document.getElementById('imageModalSubTitle');
+        const imageModalDesc = document.getElementById('imageModalDesc');
+        const imageModalClose = document.getElementById('imageModalClose');
+        const imageModalConfirm = document.getElementById('imageModalConfirm');
 
-bindModal(
-  document.getElementById('bannerPopBtn'),
-  document.getElementById('modalMask'),
-  document.getElementById('modalClose'),
-  document.getElementById('modalConfirm')
-);
-</script>
+        function openImageModal(src, title, desc) {
+            if (!imageMask) return;
+            imageModalImg.src = src || '1.jpg';
+            imageModalImg.alt = title || '扎染作品';
+            imageModalTitle.textContent = title || '扎染作品赏析';
+            imageModalSubTitle.textContent = title || '';
+            imageModalDesc.textContent = desc || '';
+            imageModalImg.classList.remove('zoomed');
+
+            imageMask.style.cssText =
+                'display:flex !important; opacity:1 !important; visibility:visible !important; ' +
+                'pointer-events:auto !important; position:fixed !important; inset:0 !important; ' +
+                'z-index:99999 !important; align-items:center !important; justify-content:center !important; ' +
+                'background:rgba(4,15,38,0.78) !important;';
+            imageMask.classList.add('active');
+        }
+
+        function closeImageModal() {
+            if (!imageMask) return;
+            imageMask.classList.remove('active');
+            imageModalImg.classList.remove('zoomed');
+            imageMask.style.cssText = 'display:none !important;';
+        }
+
+        // 事件委托：点击任意作品卡片都能弹出
+        document.body.addEventListener('click', function (e) {
+            const card = e.target.closest('.card-item');
+            if (!card) return;
+            const imgEl = card.querySelector('img');
+            const titleEl = card.querySelector('h3');
+            const descEl = card.querySelector('p');
+            openImageModal(
+                imgEl ? imgEl.getAttribute('src') : '1.jpg',
+                titleEl ? titleEl.textContent : '扎染作品赏析',
+                descEl ? descEl.textContent : ''
+            );
+        });
+
+        imageModalImg && imageModalImg.addEventListener('click', function (e) {
+            e.stopPropagation();
+            imageModalImg.classList.toggle('zoomed');
+        });
+
+        imageModalClose && imageModalClose.addEventListener('click', function (e) {
+            e.stopPropagation();
+            closeImageModal();
+        });
+
+        imageModalConfirm && imageModalConfirm.addEventListener('click', function (e) {
+            e.stopPropagation();
+            closeImageModal();
+        });
+
+        imageMask && imageMask.addEventListener('click', function (e) {
+            if (e.target === imageMask) closeImageModal();
+        });
+    </script>
+
+</body>
+</html>     
