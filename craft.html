@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>制作工艺 | 云缬蓝韵</title>
+    <link rel="stylesheet" href="main.css">
+    <style>
+        /* 浅蓝色主题 + 水彩插画背景 */
+        body {
+            color: #163a66;
+            background-color: #749dc4;
+            background-image: url("history-bg.jpg");
+            background-size: contain;
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-blend-mode: screen;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(
+                180deg,
+                rgba(214, 235, 255, 0.55) 0%,
+                rgba(60, 125, 174, 0.22) 50%,
+                rgba(198, 226, 255, 0.58) 100%
+            );
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .container {
+            padding-top: 32px;
+            padding-bottom: 90px;
+        }
+
+        .sec-title {
+            color: #0a356e !important;
+            border-left: 4px solid #2563eb;
+            padding-left: 14px;
+            margin-top: 24px;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.78) !important;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(37, 99, 235, 0.25);
+            box-shadow: 0 12px 32px rgba(15, 58, 120, 0.12);
+            padding: 28px 34px;
+            margin-bottom: 28px;
+        }
+
+        .glass-card p,
+        .glass-card li {
+            line-height: 2;
+            font-size: 15.5px;
+            color: #183b68;
+            text-align: justify;
+        }
+
+        .glass-card p {
+            margin-bottom: 16px;
+        }
+
+        .glass-card strong {
+            color: #1d5bbf;
+            font-weight: 700;
+        }
+
+        .tag-highlight {
+            display: inline-block;
+            background: rgba(37, 99, 235, 0.12);
+            color: #1d4ed8;
+            border-left: 3px solid #2563eb;
+            padding: 2px 10px;
+            margin-right: 8px;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+
+        .craft-steps {
+            margin: 0 0 26px 0;
+            padding-left: 20px;
+        }
+
+        .craft-steps li {
+            margin-bottom: 12px;
+        }
+
+        /* ===== 16:9 轮播图盒子（2-1 到 2-6，点击弹窗放大） ===== */
+        .carousel-box {
+            position: relative;
+            width: 100%;
+            max-width: 860px;
+            aspect-ratio: 16 / 9;
+            margin: 10px auto 0;
+            border-radius: 14px;
+            overflow: hidden;
+            background: #04122e;
+            border: 1px solid rgba(37, 99, 235, 0.35);
+            box-shadow: 0 16px 40px rgba(15, 58, 120, 0.25);
+        }
+
+        .carousel-track {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.55s cubic-bezier(0.22, 0.9, 0.3, 1);
+        }
+
+        .carousel-slide {
+            min-width: 100%;
+            height: 100%;
+            position: relative;
+            cursor: zoom-in;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .slide-caption {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            padding: 28px 20px 16px;
+            background: linear-gradient(transparent, rgba(4, 18, 46, 0.8));
+            color: #ffffff;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+            text-align: center;
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 50%;
+            background: rgba(8, 36, 78, 0.55);
+            color: #ffffff;
+            font-size: 22px;
+            line-height: 36px;
+            text-align: center;
+            cursor: pointer;
+            user-select: none;
+            transition: background 0.2s, transform 0.2s;
+            z-index: 5;
+        }
+
+        .carousel-btn:hover {
+            background: rgba(37, 99, 235, 0.85);
+  transform: translateY(-50%) scale(1.06);
+        }
+
+        .carousel-btn.prev { left: 14px; }
+        .carousel-btn.next { right: 14px; }
+
+        .carousel-dots {
+            position: absolute;
+            left: 50%;
+            bottom: 14px;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            z-index: 6;
+        }
+
+        .carousel-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.45);
+            cursor: pointer;
+            transition: all 0.25s;
+        }
+
+        .carousel-dot.active {
+            width: 22px;
+            border-radius: 6px;
+            background: #60a5fa;
+        }
+
+        /* ===== 视频放大区域：强制合适大小 16:9 ===== */
+        .craft-video-wrap {
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .craft-video {
+            display: block !important;
+            width: 100% !important;
+            max-width: 820px !important;
+            height: auto !important;
+            aspect-ratio: 16 / 9 !important;
+            object-fit: contain !important;
+            border-radius: 14px !important;
+            border: 1px solid rgba(37, 99, 235, 0.35) !important;
+            box-shadow: 0 16px 40px rgba(15, 58, 120, 0.25) !important;
+            background: #04122e !important;
+            outline: none !important;
+        }
+
+        .poster-tip {
+            margin-top: 12px;
+            font-size: 14px;
+            color: #1d5bbf;
+            font-weight: 500;
+        }
+
+        /* ===== 大图灯箱弹窗（2-1 ~ 2-6） ===== */
+        #galleryModalMask {
+            z-index: 10000;
+        }
+
+        .gallery-modal-box {
+            width: min(94vw, 980px) !important;
+            max-height: 92vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .gallery-stage {
+            position: relative;
+            flex: 1;
+            min-height: 240px;
+            max-height: 74vh;
+            overflow: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(3, 12, 32, 0.85);
+            padding: 12px;
+        }
+
+        #galleryBigImg {
+            max-width: 100%;
+            max-height: 68vh;
+            border-radius: 10px;
+            cursor: zoom-in;
+            transition: transform 0.3s ease;
+            transform-origin: center center;
+        }
+
+        #galleryBigImg.zoomed {
+            transform: scale(1.75);
+            cursor: zoom-out;
+        }
+
+        .gallery-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            background: rgba(8, 36, 78, 0.7);
+            color: #fff;
+            font-size: 24px;
+            line-height: 38px;
+            text-align: center;
+            cursor: pointer;
+            user-select: none;
+            z-index: 10;
+        }
+
+        .gallery-nav:hover {
+            background: rgba(37, 99, 235, 0.9);
+        }
+
+        .gallery-nav.prev { left: 16px; }
+        .gallery-nav.next { right: 16px; }
+
+        .gallery-counter {
+            color: #9ec5fe;
+            font-size: 14px;
+            margin-left: auto;
+            margin-right: 12px;
+        }
+
+        .navbar {
+            background: rgba(8, 36, 78, 0.94) !important;
+        }
+
+        .site-footer {
+            background: rgba(8, 36, 78, 0.94) !important;
+            color: #d6ebff !important;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-wrap">
+            <div class="site-logo">云缬蓝韵 · 扎染非遗</div>
+            <ul class="nav-menu">
+                <li><a href="index.html">网站首页</a></li>
+                <li><a href="history.html">历史溯源</a></li>
+                <li><a href="craft.html" class="active">制作工艺</a></li>
+                <li><a href="intro.html">网站介绍</a></li>
+                <li id="openModal" style="cursor:pointer;">非遗小贴士</li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 主体内容 -->
+    <main class="container">
+
+        <!-- 第一部分：七大完整制作工序 + 2-1~2-6 轮播图 -->
+        <section class="section-block">
+            <h2 class="sec-title">一、扎染完整制作工艺 · 七步古法详解</h2>
+            <div class="glass-card">
+                <ol class="craft-steps">
+                 <li><strong>染料制作：</strong>染料主要来源于以蓼蓝、板蓝根为主的蓝草植物。将蓝草浸泡发酵，加入石灰打靛，经过多道工序提取出天然植物蓝靛泥与染液，比普通蓝色染料更鲜亮沉稳，正应了古语“青出于蓝而胜于蓝”。</li>
+                    <li><strong>布料选择：</strong>一般以天然纤维织物为主，如纯棉、麻布、真丝等。这类织物吸水性好、透气性强，纤维间隙更易吸附植物染液，能够呈现出层次自然、过渡柔和的理想扎染效果。</li>
+                    <li><strong>图案设计：</strong>在正式扎花之前，需要先构思纹样布局，可在布匹上提前描绘线稿，或根据传统纹样口诀进行对称设计，为后续捆扎防染做好精确准备。</li>
+                    <li><strong>扎花防染：</strong>扎花是整个扎染工艺中最关键、最具技术含量的工序，直接决定最终图案成败。匠人根据设计好的图案，通过纱线、麻绳等工具，对织物进行扎、缝、缚、缀、夹等多种形式组合处理，松紧力度都会影响晕色效果。</li>
+                    <li><strong>清水脱浆：</strong>将扎好的布料放入清水中充分浸泡湿润、拧干，去除布面浮浆，使纤维充分舒展，便于后续染液均匀渗透。</li>
+                    <li><strong>反复浸染：</strong>将织物放入天然染缸中，采用手工反复浸染、氧化显色。染色时间、染液温度与浸染次数都会影响蓝色的深浅；蓝靛刚染出时呈青绿色，与空气充分氧化后逐渐转为沉稳青蓝。</li>
+                    <li><strong>拆线、清洗、晾晒：</strong>浸染完成后拆除捆扎的绳线、夹子等防染工具，用清水反复漂洗织物，直到水色变清为止，最后晾晒、熨烫整形，便得到花纹独一无二的扎染成品。</li>
+                </ol>
+
+                <!-- 16:9 轮播图：2-1 到 2-6，点击打开大图弹窗 -->
+                <div class="carousel-box" id="craftCarousel">
+                    <div class="carousel-track" id="carouselTrack">
+                        <div class="carousel-slide" data-index="0">
+                            <img src="2-1.jpg" alt="旋转放射纹扎染布料" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='2-1.png';}">
+                            <div class="slide-caption">01 · 旋转放射纹扎染布料细节（点击放大）</div>
+                        </div>
+                        <div class="carousel-slide" data-index="1">
+                            <img src="2-2.jpg" alt="扎染工具水彩" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='2-2.png';}">
+                            <div class="slide-caption">02 · 蓝靛染碗、棉绳捆扎与针线工具（点击放大）</div>
+                        </div>
+                        <div class="carousel-slide" data-index="2">
+                            <img src="2-3.jpg" alt="手工扎花捆扎" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='2-3.png';}">
+                            <div class="slide-caption">03 · 匠人手工用棉线扎结防染（点击放大）</div>
+                        </div>
+                        <div class="carousel-slide" data-index="3">
+                            <img src="2-4.jpg" alt="放射冰花纹方巾" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='2-4.png';}">
+                            <div class="slide-caption">04 · 传统放射冰花纹扎染成品方巾（点击放大）</div>
+                        </div>
+                        <div class="carousel-slide" data-index="4">
+                            <img src="2-5.jpg" alt="扎染家居与服饰" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='2-5.png';}">
+                            <div class="slide-caption">05 · 现代扎染家居布艺与服饰文创（点击放大）</div>
+                        </div>
+                        <div class="carousel-slide" data-index="5">
+                            <img src="2-6.jpg" alt="蓝靛浸染过程" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='2-6.png';}">
+                            <div class="slide-caption">06 · 捆扎织物入缸浸染蓝靛（点击放大）</div>
+                        </div>
+                    </div>
+
+                    <div class="carousel-btn prev" id="carouselPrev">‹</div>
+                    <div class="carousel-btn next" id="carouselNext">›</div>
+                    <div class="carousel-dots" id="carouselDots"></div>
+                </div>
+            </div>
+        </section>
+<!-- 第二部分：制作工艺视频展示（合适大小 16:9） -->
+        <section class="section-block">
+            <h2 class="sec-title">二、工艺视频展示 · 一块布的蓝白变身记</h2>
+            <div class="glass-card">
+                <p><span class="tag-highlight">视频演示</span>下方视频完整呈现了从蓝草制靛、布料选择、图案设计、扎花防染，到清水脱浆、反复浸染与拆线晾晒的全过程，直观展现千年非遗扎染的匠心脉络。</p>
+                <div class="craft-video-wrap">
+                    <video
+                        controls
+                        playsinline
+                        preload="metadata"
+                        class="craft-video"
+                    >
+                        <source src="craft-video.mp4" type="video/mp4">
+                        <source src="333.mp4" type="video/mp4">
+                        您的浏览器不支持 HTML5 video 视频播放，请更换 Chrome / Edge 浏览器。
+                    </video>
+                    <p class="poster-tip">点击播放键观看扎染制作工艺视频（点击右下角可全屏）</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第三部分：工艺精髓 -->
+        <section class="section-block">
+            <h2 class="sec-title">三、工艺精髓 · 自然与手工的碰撞</h2>
+            <div class="glass-card">
+                <p><span class="tag-highlight">防染原理</span>扎染的核心在于“防染”。凡是被绳线扎紧、缝合或夹牢的部位，染液难以短时间浸透，拆线后便保留出底色白花；而边缘处染液自然渗化，形成深浅交错的晕染层次与天然冰裂纹理。</p>
+
+                <p><span class="tag-highlight">氧化显色</span>传统植物蓝靛染色并非一步到位，而是需要经历多次“浸染—拧干—氧化”的循环。每一次氧化都会让青绿色素逐渐转为蓝靛色，浸染次数越多，蓝色越深邃厚重。</p>
+
+                <p><span class="tag-highlight">手工不可复制性</span>手工捆扎的松紧、织物含水率、空气湿度与氧化时长都会让每一缸染出的纹样产生微妙差异，因此没有两件完全相同的扎染作品，这也正是手工非遗的珍贵所在。</p>
+
+                <p><span class="tag-highlight">当代创新应用</span>在保留古法工序的基础上，现代扎染不断融合文创设计，衍生出方巾、围巾、民族服饰面料、茶席、抱枕与家居装饰等多元作品，让千年蓝白技艺走进当代生活。</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 非遗小贴士弹窗 -->
+    <div class="modal-mask" id="modalMask">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>📜 扎染非遗小百科</h3>
+                <span class="modal-close" id="modalClose">✕</span>
+            </div>
+            <div class="modal-body">
+                <p>◆ 扎染古称“绞缬”，属于古代四缬之一（绞缬、蜡缬、夹缬、灰缬）</p>
+                <p>◆ 云南大理白族扎染列入国家级非物质文化遗产名录</p>
+                <p>◆ 染料原料来自板蓝根植物，纯天然植物蓝靛</p>
+                <p>◆ 花纹无法复制，每一件都是孤品</p>
+                <p>◆ 最早扎染文物出土于魏晋古墓，距今一千六百余年</p>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn-ok" id="modalConfirm">了解完毕</button>
+            </div>
+        </div>
+    </div>
+   <!-- 工艺大图放大弹窗（2-1 到 2-6） -->
+    <div class="modal-mask" id="galleryModalMask">
+        <div class="modal-box gallery-modal-box">
+            <div class="modal-header">
+                <h3 id="galleryTitle">工艺图片预览</h3>
+                <span class="gallery-counter" id="galleryCounter">1 / 6</span>
+                <span class="modal-close" id="galleryClose">✕</span>
+            </div>
+            <div class="modal-body gallery-stage" id="galleryStage">
+                <div class="gallery-nav prev" id="galleryPrev">‹</div>
+                <img id="galleryBigImg" src="2-1.jpg" alt="扎染工艺大图">
+                <div class="gallery-nav next" id="galleryNext">›</div>
+            </div>
+            <div class="modal-footer">
+                <span style="color:#9ec5fe;font-size:13px;margin-right:14px;">点击图片可放大/还原，支持左右切换</span>
+                <button class="modal-btn-ok" id="galleryConfirm">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p>© 2026 弘扬中华传统文化 | 云缬蓝韵·扎染非遗文化网站</p>
+            <p>制作人员：Web前端期末考核项目 &nbsp;&nbsp; 联系方式：student@culture-demo.cn</p>
+        </div>
+    </footer>
+ <!-- 交互脚本 -->
+    <script>
+        /* 1. 非遗小贴士弹窗 */
+        const openModal = document.getElementById('openModal');
+        const mask = document.getElementById('modalMask');
+        const closeBtn = document.getElementById('modalClose');
+        const confirmBtn = document.getElementById('modalConfirm');
+
+        function showModal() {
+            mask.style.display = 'flex';
+            requestAnimationFrame(() => mask.classList.add('active'));
+        }
+
+        function hideModal() {
+            mask.classList.remove('active');
+            setTimeout(() => { mask.style.display = 'none'; }, 200);
+        }
+
+        openModal && openModal.addEventListener('click', showModal);
+        closeBtn && closeBtn.addEventListener('click', hideModal);
+        confirmBtn && confirmBtn.addEventListener('click', hideModal);
+        mask && mask.addEventListener('click', e => {
+            if (e.target === mask) hideModal();
+        });
+
+        /* 2. 轮播图逻辑（2-1 到 2-6） */
+        const galleryData = [
+            { src: '2-1.jpg', png: '2-1.png', title: '01 · 旋转放射纹扎染布料细节' },
+            { src: '2-2.jpg', png: '2-2.png', title: '02 · 蓝靛染碗与捆扎工具' },
+            { src: '2-3.jpg', png: '2-3.png', title: '03 · 匠人手工棉线扎结防染' },
+            { src: '2-4.jpg', png: '2-4.png', title: '04 · 传统放射冰花纹方巾' },
+            { src: '2-5.jpg', png: '2-5.png', title: '05 · 现代扎染家居布艺文创' },
+            { src: '2-6.jpg', png: '2-6.png', title: '06 · 捆扎织物入缸浸染蓝靛' }
+        ];
+
+        const track = document.getElementById('carouselTrack');
+        const slides = track ? track.querySelectorAll('.carousel-slide') : [];
+        const dotsWrap = document.getElementById('carouselDots');
+        const prevBtn = document.getElementById('carouselPrev');
+        const nextBtn = document.getElementById('carouselNext');
+        const carouselBox = document.getElementById('craftCarousel');
+let currentIndex = 0;
+        let timer = null;
+        const totalSlides = slides.length;
+
+        slides.forEach((_, i) => {
+            const dot = document.createElement('span');
+            dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+            dot.addEventListener('click', (e) => {
+                e.stopPropagation();
+                goToSlide(i);
+            });
+            dotsWrap.appendChild(dot);
+        });
+        const dots = dotsWrap.querySelectorAll('.carousel-dot');
+
+        function goToSlide(index) {
+            currentIndex = (index + totalSlides) % totalSlides;
+            track.style.transform = `translateX(-${currentIndex * 100}%)`;
+            dots.forEach((d, i) => d.classList.toggle('active', i === currentIndex));
+        }
+
+        function nextSlide() { goToSlide(currentIndex + 1); }
+        function prevSlide() { goToSlide(currentIndex - 1); }
+
+        function startAutoPlay() {
+            stopAutoPlay();
+            timer = setInterval(nextSlide, 3400);
+        }
+        function stopAutoPlay() {
+            if (timer) clearInterval(timer);
+        }
+
+        nextBtn && nextBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            nextSlide();
+            startAutoPlay();
+        });
+
+        prevBtn && prevBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            prevSlide();
+            startAutoPlay();
+        });
+
+        carouselBox && carouselBox.addEventListener('mouseenter', stopAutoPlay);
+        carouselBox && carouselBox.addEventListener('mouseleave', startAutoPlay);
+
+        if (totalSlides > 0) startAutoPlay();
+
+        /* 3. 点击轮播图打开大图弹窗（2-1 ~ 2-6） */
+        const galleryMask = document.getElementById('galleryModalMask');
+        const galleryBigImg = document.getElementById('galleryBigImg');
+        const galleryTitle = document.getElementById('galleryTitle');
+        const galleryCounter = document.getElementById('galleryCounter');
+        const galleryClose = document.getElementById('galleryClose');
+        const galleryConfirm = document.getElementById('galleryConfirm');
+        const galleryPrev = document.getElementById('galleryPrev');
+        const galleryNext = document.getElementById('galleryNext');
+        const galleryStage = document.getElementById('galleryStage');
+
+        let galleryIndex = 0;
+   function setGalleryImage(index) {
+            galleryIndex = (index + galleryData.length) % galleryData.length;
+            const item = galleryData[galleryIndex];
+            galleryBigImg.classList.remove('zoomed');
+            galleryBigImg.dataset.retry = '';
+            galleryBigImg.src = item.src;
+            galleryBigImg.alt = item.title;
+            galleryTitle.textContent = item.title;
+            galleryCounter.textContent = `${galleryIndex + 1} / ${galleryData.length}`;
+        }
+
+        // 图片加载失败自动切 .png
+        galleryBigImg.addEventListener('error', function () {
+            if (!this.dataset.fallbackPng) {
+                this.dataset.fallbackPng = '1';
+                this.src = galleryData[galleryIndex].png;
+            }
+        });
+
+        function openGallery(index) {
+            stopAutoPlay();
+            setGalleryImage(index);
+            galleryMask.style.display = 'flex';
+            requestAnimationFrame(() => galleryMask.classList.add('active'));
+        }
+
+        function closeGallery() {
+            galleryMask.classList.remove('active');
+            setTimeout(() => { galleryMask.style.display = 'none'; }, 200);
+            startAutoPlay();
+        }
+
+        // 绑定轮播每张图点击弹窗
+        slides.forEach((slide, idx) => {
+            slide.addEventListener('click', (e) => {
+                if (e.target.closest('.carousel-btn') || e.target.closest('.carousel-dots')) return;
+                openGallery(idx);
+            });
+        });
+
+        // 弹窗内点击图片放大/还原
+        galleryBigImg && galleryBigImg.addEventListener('click', () => {
+            galleryBigImg.classList.toggle('zoomed');
+        });
+
+        galleryPrev && galleryPrev.addEventListener('click', (e) => {
+            e.stopPropagation();
+            setGalleryImage(galleryIndex - 1);
+        });
+
+        galleryNext && galleryNext.addEventListener('click', (e) => {
+            e.stopPropagation();
+            setGalleryImage(galleryIndex + 1);
+        });
+
+        galleryClose && galleryClose.addEventListener('click', closeGallery);
+        galleryConfirm && galleryConfirm.addEventListener('click', closeGallery);
+        galleryMask && galleryMask.addEventListener('click', (e) => {
+            if (e.target === galleryMask) closeGallery();
+        });
+    </script>
+
+</body>
+</html>
