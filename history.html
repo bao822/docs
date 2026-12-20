@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>历史溯源 | 云缬蓝韵</title>
+    <link rel="stylesheet" href="main.css">
+    <style>
+        /* 浅蓝色主题 + 水彩插画背景（自动滤掉黑底） */
+        body {
+            color: #163a66;
+            background-color: #2675c0;
+            background-image: url("history-bg.jpg");
+            background-size: contain;
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-blend-mode: screen;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(
+                180deg,
+                rgba(214, 235, 255, 0.55) 0%,
+                rgba(232, 245, 255, 0.22) 50%,
+                rgba(49, 133, 223, 0.58) 100%
+            );
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .container {
+            padding-bottom: 90px; /* 保证页面足够长可滚动 */
+        }
+
+        .sec-title {
+            color: #0a356e !important;
+            border-left: 4px solid #2563eb;
+            padding-left: 14px;
+            margin-top: 20px;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.74) !important;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(37, 99, 235, 0.25);
+            box-shadow: 0 12px 32px rgba(15, 58, 120, 0.12);
+            padding: 28px 34px;
+            margin-bottom: 28px;
+        }
+
+        .glass-card p {
+            line-height: 2;
+            margin-bottom: 16px;
+            font-size: 15.5px;
+            color: #183b68;
+            text-align: justify;
+        }
+
+        .glass-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .glass-card strong {
+            color: #1d5bbf;
+            font-weight: 700;
+        }
+
+        /* 小标签强调 */
+        .tag-highlight {
+            display: inline-block;
+            background: rgba(37, 99, 235, 0.12);
+            color: #1d4ed8;
+            border-left: 3px solid #2563eb;
+            padding: 2px 10px;
+            margin-right: 8px;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+
+        .navbar {
+            background: rgba(8, 36, 78, 0.92) !important;
+        }
+
+        .site-footer {
+            background: rgba(8, 36, 78, 0.92) !important;
+            color: #d6ebff !important;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-wrap">
+            <div class="site-logo">云缬蓝韵 · 扎染非遗</div>
+            <ul class="nav-menu">
+                <li><a href="index.html">网站首页</a></li>
+                <li><a href="history.html" class="active">历史溯源</a></li>
+                <li><a href="craft.html">制作工艺</a></li>
+                <li><a href="intro.html">网站介绍</a></li>
+                <li id="openModal" style="cursor:pointer;">非遗小贴士</li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 主体内容：两大科普板块 -->
+    <main class="container">
+
+        <!-- 第一部分科普：历史渊源与朝代演变 -->
+        <section class="section-block">
+            <h2 class="sec-title">一、历史溯源 · 千年绞缬的朝代演变</h2>
+            <div class="glass-card">
+                <p><span class="tag-highlight">秦汉起源</span>扎染古称“绞缬”，其历史可追溯至秦汉时期。先民在长期染织生产中发现，将织物按一定规律捆扎、缝绞后再浸入染液，被扎紧部分不易着色，从而形成蓝白相间、深浅晕染的天然花纹，开创了东方防染印染工艺的先河。</p>
+
+                <p><span class="tag-highlight">魏晋定型</span>魏晋南北朝时期，绞缬技艺逐渐走向成熟并广泛流行于中原与江南地区。此时织物纹样已由早期的简单点状，发展出鹿胎缬、鱼子缬、玛瑙缬等规整而灵动的图案，广泛应用于衣裙、巾帕、帷帐与祭祀织物之中。</p>
+
+                <p><span class="tag-highlight">隋唐鼎盛</span>隋唐时期是扎染发展的黄金高峰。宫廷贵族与市井百姓皆崇尚绞缬服饰，白居易诗云“黄夹缬林寒有叶”，生动记录了当时印染织物的繁盛景象。唐代绞缬色彩丰富、构图华美，并随丝绸之路远播东亚与中亚地区。</p>
+
+                <p><span class="tag-highlight">宋元流变</span>宋代由于朝廷对印染服饰纹样颁布规制，中原地区绞缬规模一度有所收缩，但民间技艺并未断绝，反而随着人口迁徙向西南、西北少数民族聚居区扎根延续，与当地审美融合出更质朴自然的风格。</p>
+
+                <p><span class="tag-highlight">明清传承</span>明清至近现代，云南大理白族扎染代代相传，依托苍山洱海间得天独厚的板蓝根等植物染料资源，完整保留了扎花、浸染、氧化、拆线、漂洗等古法工序，形成独具特色的白族蓝白扎染体系。</p>
+
+                <p><span class="tag-highlight">非遗保护</span>2008年，大理白族扎染技艺正式列入国家级非物质文化遗产名录。从古代民间手工染织到当代文创设计与国际时尚展台，千年绞缬在保护与创新中焕发新的生机。</p>
+            </div>
+        </section>
+
+              <!-- 第二部分科普：工艺体系与文化价值 -->
+        <section class="section-block">
+            <h2 class="sec-title">二、文化科普 · 四缬体系与非遗价值</h2>
+            <div class="glass-card">
+                <p><span class="tag-highlight">古代四缬</span>在中国传统防染印花工艺中，绞缬与蜡缬（蜡染）、夹缬、灰缬并称为“古代四缬”。四者分别依靠捆扎、蜡封、夹板、碱剂灰浆实现防染，共同构成了中华古代染织技艺的璀璨瑰宝。</p>
+
+                <p><span class="tag-highlight">天然蓝靛</span>传统扎染以板蓝根、蓼蓝、马蓝等蓝草植物为染料来源。蓝草经浸泡、发酵、加石灰打靛等工序提取出色素，再经多次浸染与空气氧化显色，使织物由黄绿转为青蓝，最终呈现出沉稳雅致的蓝白层次。</p>
+
+                <p><span class="tag-highlight">纹样寓意</span>白族扎染纹样多取自苍山洱海自然风物与吉祥文化，如蝴蝶泉、梅花、蝴蝶、冰裂纹、螺旋纹等，寄托着祈福纳祥、风调雨顺、家庭美满的美好愿望，具有很高的民俗学与美术研究价值。</p>
+
+                <p><span class="tag-highlight">孤品属性</span>由于手工捆扎松紧、染液渗透程度以及氧化时长均存在微妙差异，每一件扎染作品的晕色与冰裂肌理都不可完全复刻，因此件件独一无二，是手工技艺与自然力量碰撞诞生的艺术孤品。</p>
+
+                <p><span class="tag-highlight">文化传播</span>如今，扎染不仅用于传统民族服饰与家居布艺，还融入现代围巾、手袋、文创饰品等设计之中。通过非遗研学、手作体验与数字传播，越来越多年轻人了解并喜爱这门蓝白相间的东方美学。</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 非遗小贴士弹窗 -->
+    <div class="modal-mask" id="modalMask">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>📜 扎染非遗小百科</h3>
+                <span class="modal-close" id="modalClose">✕</span>
+            </div>
+            <div class="modal-body">
+                <p>◆ 扎染古称“绞缬”，属于古代四缬之一（绞缬、蜡缬、夹缬、灰缬）</p>
+                <p>◆ 云南大理白族扎染列入国家级非物质文化遗产名录</p>
+                <p>◆ 染料原料来自板蓝根植物，纯天然植物蓝靛</p>
+                <p>◆ 花纹无法复制，每一件都是孤品</p>
+                <p>◆ 最早扎染文物出土于魏晋古墓，距今一千六百余年</p>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn-ok" id="modalConfirm">了解完毕</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p>© 2026 弘扬中华传统文化 | 云缬蓝韵·扎染非遗文化网站</p>
+            <p>制作人员：Web前端期末考核项目 &nbsp;&nbsp; 联系方式：student@culture-demo.cn</p>
+        </div>
+    </footer>
+
+    <!-- 弹窗交互 JS -->
+    <script>
+        const openModal = document.getElementById('openModal');
+        const mask = document.getElementById('modalMask');
+        const closeBtn = document.getElementById('modalClose');
+        const confirmBtn = document.getElementById('modalConfirm');
+
+        function showModal() {
+            mask.style.display = 'flex';
+            requestAnimationFrame(() => mask.classList.add('active'));
+        }
+
+        function hideModal() {
+            mask.classList.remove('active');
+            setTimeout(() => { mask.style.display = 'none'; }, 200);
+        }
+
+        openModal && openModal.addEventListener('click', showModal);
+        closeBtn && closeBtn.addEventListener('click', hideModal);
+        confirmBtn && confirmBtn.addEventListener('click', hideModal);
+        mask && mask.addEventListener('click', e => {
+            if (e.target === mask) hideModal();
+        });
+    </script>
+
+</body>
+</html>
